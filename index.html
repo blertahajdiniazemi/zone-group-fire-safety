@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zone Group Fire &amp; Safety — Sisteme kundër zjarrit dhe siguri për ndërtesa</title>
+<meta name="description" content="Zone Group Fire &amp; Safety — sisteme kundër zjarrit, detektim tymi, alarm, ndriçim emergjent, sinjalistikë dhe pajisje sigurie. Projektim, instalim, testim dhe mirëmbajtje në gjithë Kosovën.">
+<meta name="theme-color" content="#160D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="canonical" href="https://fire-safety.zonegroup-ks.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fire-safety.zonegroup-ks.com/">
+<meta property="og:locale" content="sq_AL">
+<meta property="og:title" content="Zone Group Fire &amp; Safety — Siguri që reagon në kohë">
+<meta property="og:description" content="Sisteme profesionale kundër zjarrit, detektim tymi, alarm, ndriçim emergjent dhe zgjidhje sigurie për ndërtesa moderne.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<!-- ============================================================
+     Ambient field. Fixed behind everything: four warm masses on
+     unequal cycles, over a faint floor-plan survey grid.
+     ============================================================ -->
+<div class="field" aria-hidden="true">
+  <span class="field__mass field__mass--a"></span>
+  <span class="field__mass field__mass--b"></span>
+  <span class="field__mass field__mass--c"></span>
+  <span class="field__mass field__mass--d"></span>
+  <span class="field__plan"></span>
+  <span class="field__grain"></span>
+</div>
+
+<!-- Pointer sweep: a detector's coverage area following the cursor -->
+<div class="sweep" id="sweep" aria-hidden="true"></div>
+
+<!-- ============================================================
+     Signature: the zone status column. Each section of the page
+     is a zone; its LED acknowledges when you arrive.
+     Built by safety.js from the [data-zone] sections.
+     ============================================================ -->
+<nav class="zonepanel" id="zonepanel" aria-label="Statusi i zonave">
+  <p class="zonepanel__head">
+    <span class="zonepanel__live" aria-hidden="true"></span>
+    Zonat
+  </p>
+  <ul class="zonepanel__list" id="zonepanelList"></ul>
+  <p class="zonepanel__foot">
+    <span class="zonepanel__readout" id="zoneReadout">00</span>
+    <span>%</span>
+  </p>
+</nav>
+
+<!-- ============================================================
+     Top bar
+     ============================================================ -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="wordmark" href="#top" aria-label="Zone Group Fire and Safety — ballina">
+      <span class="wordmark__zone">ZONE</span>
+      <span class="wordmark__led" aria-hidden="true"></span>
+      <span class="wordmark__rest">FIRE &amp; SAFETY</span>
+    </a>
+
+    <nav class="nav" id="mainNav" aria-label="Menuja kryesore">
+      <a class="nav__link" href="#sherbimet">Shërbimet</a>
+      <a class="nav__link" href="#rrjedha">Si reagon sistemi</a>
+      <a class="nav__link" href="#detektim">Detektim</a>
+      <a class="nav__link" href="#ndricim">Ndriçim</a>
+      <a class="nav__link" href="#objektet">Objektet</a>
+      <a class="nav__link" href="#procesi">Procesi</a>
+    </nav>
+
+    <button class="menutoggle" id="menuToggle" type="button"
+            aria-expanded="false" aria-controls="drawer" aria-label="Hap menunë">
+      <span class="menutoggle__bars" aria-hidden="true"><span></span></span>
+    </button>
+
+    <a class="callbtn" href="tel:CALL_PHONE_DIGITS">
+      <span class="callbtn__ring" aria-hidden="true"></span>
+      <span class="callbtn__icon" aria-hidden="true">&#9742;</span>
+      <span class="callbtn__text">
+        <span class="callbtn__label">Telefono direkt</span>
+        <span class="callbtn__number" id="topbarPhone">—</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="drawer" id="drawer" hidden>
+  <nav class="drawer__list" aria-label="Menuja për telefon">
+    <a class="drawer__link" href="#sherbimet"><span class="drawer__num">01</span> Shërbimet tona</a>
+    <a class="drawer__link" href="#rrjedha"><span class="drawer__num">02</span> Nga detektimi te reagimi</a>
+    <a class="drawer__link" href="#detektim"><span class="drawer__num">03</span> Detektim &amp; alarm</a>
+    <a class="drawer__link" href="#ndricim"><span class="drawer__num">04</span> Ndriçim &amp; evakuim</a>
+    <a class="drawer__link" href="#objektet"><span class="drawer__num">05</span> Siguri për çdo objekt</a>
+    <a class="drawer__link" href="#pse"><span class="drawer__num">06</span> Pse Zone Fire &amp; Safety</a>
+    <a class="drawer__link" href="#procesi"><span class="drawer__num">07</span> Si funksionon</a>
+    <a class="drawer__link" href="#oferta"><span class="drawer__num">08</span> Kërko ofertë</a>
+  </nav>
+  <a class="btn btn--primary btn--wide btn--lg drawer__cta" href="#oferta" data-drawer-close>
+    <span class="btn__sheen" aria-hidden="true"></span>
+    Kërko ofertë
+  </a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="top" data-zone="Ballina">
+  <div class="hero__inner">
+    <div class="hero__col">
+      <p class="hero__eyebrow surface" data-delay="0">Zone Group Fire &amp; Safety</p>
+
+      <h1 class="hero__title surface" data-delay="1">
+        <span class="hero__line">Siguri që</span>
+        <span class="hero__line hero__line--ember">reagon në kohë.</span>
+      </h1>
+
+      <p class="hero__tagline surface" data-delay="2">
+        Nga detektimi i hershëm deri te evakuimi dhe ndriçimi emergjent — projektojmë,
+        instalojmë dhe mirëmbajmë sisteme që ndihmojnë në mbrojtjen e njerëzve dhe objekteve.
+      </p>
+
+      <div class="hero__actions surface" data-delay="3">
+        <a class="btn btn--primary btn--lg" href="#oferta">
+          <span class="btn__sheen" aria-hidden="true"></span>
+          Kërko ofertë
+        </a>
+        <a class="btn btn--secondary btn--lg" href="#sherbimet">
+          <span class="btn__sheen" aria-hidden="true"></span>
+          Shiko shërbimet
+        </a>
+      </div>
+
+      <dl class="hero__facts surface" data-delay="4">
+        <div class="fact"><dt>Zona e mbulimit</dt><dd id="hero-city">—</dd></div>
+        <div class="fact"><dt>Sisteme</dt><dd id="hero-count">—</dd></div>
+        <div class="fact"><dt>Mbështetje</dt><dd id="hero-support">—</dd></div>
+      </dl>
+    </div>
+
+    <!-- ------------------------------------------------------------
+         SIGNATURE — the live system diagram.
+         Detectors report to the panel, the panel drives the outputs,
+         the outputs open the escape route. One 8.4s cycle, every
+         part phased off it, so it reads as a single signal moving
+         through a system rather than a set of separate blinks.
+         ------------------------------------------------------------ -->
+    <figure class="schematic surface" data-delay="2">
+      <figcaption class="schematic__bar">
+        <span class="schematic__bar-led" aria-hidden="true"></span>
+        <span>Sistemi në gatishmëri</span>
+        <span class="schematic__bar-right">Zona 1–4</span>
+      </figcaption>
+
+      <svg class="schematic__svg" viewBox="0 0 440 330" role="img"
+           aria-label="Diagram: detektorët raportojnë te paneli i zjarrit, paneli aktivizon alarmin, ndriçimin emergjent dhe evakuimin.">
+
+        <!-- faint floor plan the system sits inside -->
+        <rect class="dg-plan" x="16" y="16" width="408" height="298" rx="10"/>
+        <path class="dg-plan" d="M16 274 H424"/>
+
+        <text class="dg-label-sm" x="26" y="34">NIVELI 01 · PLANIMETRI</text>
+
+        <!-- wires: detectors down to the loop bus, bus into the panel -->
+        <g class="dg-wire">
+          <path d="M86 68 V98 H220 V128"/>
+          <path d="M220 68 V128"/>
+          <path d="M354 68 V98 H220 V128"/>
+        </g>
+
+        <!-- the same paths again, carrying the travelling signal -->
+        <path class="dg-pulse dg-pulse--s1" d="M86 68 V98 H220 V128"/>
+        <path class="dg-pulse dg-pulse--s2" d="M220 68 V128"/>
+        <path class="dg-pulse dg-pulse--s1" d="M354 68 V98 H220 V128"/>
+
+        <!-- detectors -->
+        <circle class="dg-node dg-node--d1" cx="86"  cy="58" r="8"/>
+        <circle class="dg-node dg-node--d2" cx="220" cy="58" r="8"/>
+        <circle class="dg-node dg-node--d3" cx="354" cy="58" r="8"/>
+        <text class="dg-label" x="86"  y="42" text-anchor="middle">TYM</text>
+        <text class="dg-label" x="220" y="42" text-anchor="middle">TEMP</text>
+        <text class="dg-label" x="354" y="42" text-anchor="middle">TYM</text>
+
+        <!-- control panel -->
+        <rect class="dg-box-lit" x="142" y="128" width="156" height="66" rx="11"/>
+        <text class="dg-label" x="220" y="152" text-anchor="middle">PANEL I ZJARRIT</text>
+        <g>
+          <circle class="dg-core" cx="184" cy="172" r="2.4" style="animation-delay:1.15s"/>
+          <circle class="dg-core" cx="202" cy="172" r="2.4" style="animation-delay:1.30s"/>
+          <circle class="dg-core" cx="220" cy="172" r="2.4" style="animation-delay:1.45s"/>
+          <circle class="dg-core" cx="238" cy="172" r="2.4" style="animation-delay:1.60s"/>
+          <circle class="dg-core" cx="256" cy="172" r="2.4" style="animation-delay:1.75s"/>
+        </g>
+
+        <!-- wires: panel out to the three response devices -->
+        <g class="dg-wire">
+          <path d="M220 194 V216 H86 V238"/>
+          <path d="M220 194 V238"/>
+          <path d="M220 194 V216 H354 V238"/>
+        </g>
+        <path class="dg-pulse dg-pulse--s3" d="M220 194 V216 H86 V238"/>
+        <path class="dg-pulse dg-pulse--s3" d="M220 194 V238"/>
+        <path class="dg-pulse dg-pulse--s3" d="M220 194 V216 H354 V238"/>
+
+        <!-- response devices -->
+        <circle class="dg-out dg-out--o1" cx="86"  cy="246" r="8"/>
+        <circle class="dg-out dg-out--o2" cx="220" cy="246" r="8"/>
+        <circle class="dg-out dg-out--o3" cx="354" cy="246" r="8"/>
+        <text class="dg-label" x="86"  y="268" text-anchor="middle">ALARM</text>
+        <text class="dg-label" x="220" y="268" text-anchor="middle">NDRIÇIM</text>
+        <text class="dg-label" x="354" y="268" text-anchor="middle">SINJALISTIKË</text>
+
+        <!-- the escape route the whole chain exists to open -->
+        <path class="dg-route" d="M44 296 H352"/>
+        <path class="dg-route" d="M344 289 L354 296 L344 303"/>
+        <text class="dg-label-sm" x="44" y="313">RRUGË EVAKUIMI</text>
+        <text class="dg-label-sm" x="364" y="300">DALJE</text>
+      </svg>
+
+      <p class="schematic__legend">
+        <span><i></i>Detektim</span>
+        <span><i></i>Panel</span>
+        <span><i></i>Sinjalizim</span>
+        <span><i></i>Evakuim</span>
+      </p>
+    </figure>
+  </div>
+</section>
+
+<!-- signal-line divider -->
+<div class="divider" aria-hidden="true">
+  <svg class="divider__svg" viewBox="0 0 2880 92" preserveAspectRatio="none">
+    <path class="divider__swell" d="M0,54 C240,26 480,82 720,54 C960,26 1200,82 1440,54 C1680,26 1920,82 2160,54 C2400,26 2640,82 2880,54"/>
+    <path class="divider__line"  d="M0,46 C240,64 480,28 720,46 C960,64 1200,28 1440,46 C1680,64 1920,28 2160,46 C2400,64 2640,28 2880,46"/>
+    <g class="divider__node">
+      <circle cx="360"  cy="55" r="3.5"/>
+      <circle cx="1080" cy="55" r="3.5"/>
+      <circle cx="1800" cy="55" r="3.5"/>
+      <circle cx="2520" cy="55" r="3.5"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================================================
+     SHËRBIMET TONA — cards built by script.js from content.js
+     ============================================================ -->
+<section class="section" id="sherbimet" data-zone="Shërbimet">
+  <div class="section__head">
+    <p class="eyebrow surface">Shërbimet tona</p>
+    <h2 class="section__title surface" data-delay="1">
+      Sisteme që punojnë së bashku, jo pajisje të shkëputura.
+    </h2>
+    <p class="section__lead surface" data-delay="2">
+      Çdo objekt ka nevoja të veta. Ne projektojmë grupin e duhur të pajisjeve, i lidhim
+      në një sistem të vetëm dhe kujdesemi që ai të mbetet funksional edhe vite pas instalimit.
+    </p>
+  </div>
+
+  <div class="grid-cards" id="servicesGrid">
+    <!-- Kartelat gjenerohen nga content.js -->
+  </div>
+</section>
+
+<!-- ============================================================
+     NGA DETEKTIMI TE REAGIMI
+     ============================================================ -->
+<section class="section section--tight" id="rrjedha" data-zone="Rrjedha">
+  <div class="section__head section__head--wide">
+    <p class="eyebrow surface">Nga detektimi te reagimi</p>
+    <h2 class="section__title surface" data-delay="1">
+      Pesë hapa që ndodhin në pak sekonda.
+    </h2>
+    <p class="section__lead surface" data-delay="2">
+      Kjo është rruga që bën një sinjal nga momenti kur një detektor vëren diçka, deri te
+      momenti kur njerëzit dinë nga të dalin. Çdo hallkë duhet të funksionojë që hallka
+      tjetër të ketë kuptim.
+    </p>
+  </div>
+
+  <div class="chain surface" id="chain" data-delay="1">
+    <span class="chain__rail" aria-hidden="true"></span>
+
+    <div class="chain__stage">
+      <span class="chain__dot">01</span>
+      <div>
+        <h3 class="chain__name">Detektim</h3>
+        <p class="chain__note">Detektorët e tymit, temperaturës ose multisensor vërejnë ndryshimin në hapësirë.</p>
+      </div>
+    </div>
+
+    <div class="chain__stage">
+      <span class="chain__dot">02</span>
+      <div>
+        <h3 class="chain__name">Panel kontrolli</h3>
+        <p class="chain__note">Paneli pranon sinjalin, identifikon zonën dhe vendos si duhet vepruar.</p>
+      </div>
+    </div>
+
+    <div class="chain__stage">
+      <span class="chain__dot">03</span>
+      <div>
+        <h3 class="chain__name">Sinjalizim</h3>
+        <p class="chain__note">Sirenat dhe indikatorët vizualë njoftojnë të gjithë brenda objektit.</p>
+      </div>
+    </div>
+
+    <div class="chain__stage">
+      <span class="chain__dot">04</span>
+      <div>
+        <h3 class="chain__name">Reagim</h3>
+        <p class="chain__note">Personeli përgjegjës njoftohet dhe sistemet e lidhura veprojnë sipas projektit.</p>
+      </div>
+    </div>
+
+    <div class="chain__stage">
+      <span class="chain__dot">05</span>
+      <div>
+        <h3 class="chain__name">Evakuim</h3>
+        <p class="chain__note">Ndriçimi emergjent dhe sinjalistika mbajnë rrugën e daljes të dukshme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <svg class="divider__svg" viewBox="0 0 2880 92" preserveAspectRatio="none">
+    <path class="divider__swell" d="M0,54 C240,26 480,82 720,54 C960,26 1200,82 1440,54 C1680,26 1920,82 2160,54 C2400,26 2640,82 2880,54"/>
+    <path class="divider__line"  d="M0,46 C240,64 480,28 720,46 C960,64 1200,28 1440,46 C1680,64 1920,28 2160,46 C2400,64 2640,28 2880,46"/>
+    <g class="divider__node">
+      <circle cx="360"  cy="55" r="3.5"/>
+      <circle cx="1080" cy="55" r="3.5"/>
+      <circle cx="1800" cy="55" r="3.5"/>
+      <circle cx="2520" cy="55" r="3.5"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================================================
+     DETEKTIM & ALARM
+     ============================================================ -->
+<section class="section" id="detektim" data-zone="Detektim">
+  <div class="split">
+    <figure class="split__media surface">
+      <img src="images/panel-detektim.svg" alt="Panel i zjarrit i lidhur me detektorë tymi dhe butona manualë alarmi." loading="lazy" width="800" height="600">
+      <figcaption class="split__caption">Panel adresabil · zona të ndara</figcaption>
+    </figure>
+
+    <div class="split__body">
+      <p class="eyebrow surface">Detektim &amp; alarm</p>
+      <h2 class="split__title surface" data-delay="1">Detektim i hershëm. Reagim më i shpejtë.</h2>
+      <p class="split__text surface" data-delay="2">
+        Detektorët, paneli dhe pajisjet e sinjalizimit janë një sistem i vetëm i koordinuar.
+        Detektori vëren, paneli identifikon zonën dhe sinjalizimi njofton — qartë, në të njëjtin
+        moment, në gjithë objektin. Zgjedhja e detektorit dhe vendosja e tij varen nga lloji i
+        hapësirës dhe përdorimi i saj, prandaj i vlerësojmë në terren para se t'i propozojmë.
+      </p>
+
+      <ul class="speclist surface" data-delay="3">
+        <li>Detektorë tymi</li>
+        <li>Detektorë temperature</li>
+        <li>Detektorë multisensor</li>
+        <li>Butona manualë alarmi</li>
+        <li>Panele konvencionale</li>
+        <li>Panele adresabile</li>
+        <li>Sirena dhe zile alarmi</li>
+        <li>Indikatorë vizualë (strobe)</li>
+      </ul>
+
+      <div class="hero__actions surface" data-delay="4">
+        <a class="btn btn--secondary" href="#oferta">
+          <span class="btn__sheen" aria-hidden="true"></span>
+          Kërko konsultim teknik
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NDRIÇIM & EVAKUIM
+     ============================================================ -->
+<section class="section" id="ndricim" data-zone="Ndriçim">
+  <div class="split split--reverse">
+    <figure class="split__media surface">
+      <img src="images/ndricim-evakuim.svg" alt="Korridor me ndriçim emergjent, tabelë dalje dhe shenja orientimi drejt daljes." loading="lazy" width="800" height="600">
+      <figcaption class="split__caption">Korridor · rrugë evakuimi e ndriçuar</figcaption>
+    </figure>
+
+    <div class="split__body">
+      <p class="eyebrow surface">Ndriçim &amp; evakuim</p>
+      <h2 class="split__title surface" data-delay="1">Dukshmëri dhe orientim edhe kur energjia mungon.</h2>
+      <p class="split__text surface" data-delay="2">
+        Kur ndërpritet energjia, njerëzit duhet të shohin nga të dalin. Ndriçimi emergjent dhe
+        sinjalistika e daljes punojnë bashkë për ta mbajtur rrugën e evakuimit të dukshme dhe të
+        kuptueshme — pa u menduar, pa u ndalur për t'u orientuar.
+      </p>
+
+      <ul class="speclist surface" data-delay="3">
+        <li>Ndriçim emergjent</li>
+        <li>Tabela dalje (exit)</li>
+        <li>Ndriçim i rrugës së evakuimit</li>
+        <li>Ndriçim rezervë</li>
+        <li>Shenja drejtimi</li>
+        <li>Pikë grumbullimi</li>
+        <li>Sinjalistikë paralajmëruese</li>
+        <li>Testim dhe mirëmbajtje</li>
+      </ul>
+
+      <div class="hero__actions surface" data-delay="4">
+        <a class="btn btn--secondary" href="#oferta">
+          <span class="btn__sheen" aria-hidden="true"></span>
+          Vlerëso rrugët e evakuimit
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SIGURI PËR ÇDO OBJEKT
+     ============================================================ -->
+<section class="section section--tight" id="objektet" data-zone="Objektet">
+  <div class="section__head">
+    <p class="eyebrow surface">Siguri për çdo objekt</p>
+    <h2 class="section__title surface" data-delay="1">Nevoja të ndryshme, i njëjti standard pune.</h2>
+    <p class="section__lead surface" data-delay="2">
+      Një depo nuk mbrohet njësoj si një hotel, dhe një klinikë ka kërkesa që një zyrë nuk i ka.
+      Zgjidhja projektohet sipas objektit — jo sipas një liste të gatshme pajisjesh.
+    </p>
+  </div>
+
+  <div class="sectors" id="sectorsGrid">
+    <!-- Gjenerohet nga content.js -->
+  </div>
+</section>
+
+<!-- ============================================================
+     PSE ZONE FIRE & SAFETY
+     ============================================================ -->
+<section class="section" id="pse" data-zone="Pse ne">
+  <div class="section__head">
+    <p class="eyebrow surface">Pse Zone Fire &amp; Safety</p>
+    <h2 class="section__title surface" data-delay="1">Siguria nuk mbaron me instalimin.</h2>
+    <p class="section__lead surface" data-delay="2">
+      Një sistem kundër zjarrit vlen aq sa vlen dita kur duhet të punojë. Prandaj puna jonë nuk
+      matet me numrin e pajisjeve të vendosura, por me atë sa mirë funksionon i tëri, vite më vonë.
+    </p>
+  </div>
+
+  <div class="reasons surface" id="reasonsGrid" data-delay="1">
+    <!-- Gjenerohet nga content.js -->
+  </div>
+</section>
+
+<!-- ============================================================
+     SI FUNKSIONON
+     ============================================================ -->
+<section class="section section--tight" id="procesi" data-zone="Procesi">
+  <div class="section__head">
+    <p class="eyebrow surface">Si funksionon</p>
+    <h2 class="section__title surface" data-delay="1">Nga telefonata e parë te sistemi i dorëzuar.</h2>
+    <p class="section__lead surface" data-delay="2">
+      Procesi është i njëjtë për një zyrë dhe për një objekt industrial — ndryshon vetëm shkalla.
+      Ju e dini në çdo hap se ku jemi dhe çfarë vjen më pas.
+    </p>
+  </div>
+
+  <div class="steps" id="stepsGrid">
+    <!-- Gjenerohet nga content.js -->
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <svg class="divider__svg" viewBox="0 0 2880 92" preserveAspectRatio="none">
+    <path class="divider__swell" d="M0,54 C240,26 480,82 720,54 C960,26 1200,82 1440,54 C1680,26 1920,82 2160,54 C2400,26 2640,82 2880,54"/>
+    <path class="divider__line"  d="M0,46 C240,64 480,28 720,46 C960,64 1200,28 1440,46 C1680,64 1920,28 2160,46 C2400,64 2640,28 2880,46"/>
+    <g class="divider__node">
+      <circle cx="360"  cy="55" r="3.5"/>
+      <circle cx="1080" cy="55" r="3.5"/>
+      <circle cx="1800" cy="55" r="3.5"/>
+      <circle cx="2520" cy="55" r="3.5"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================================================
+     KËRKO OFERTË
+     ============================================================ -->
+<section class="quote" id="oferta" data-zone="Oferta">
+  <div class="quote__panel surface">
+    <div class="quote__aside">
+      <p class="eyebrow">Kërko ofertë</p>
+      <h2 class="quote__title">Na tregoni për objektin. Ne kthehemi me një propozim.</h2>
+      <p class="quote__text">
+        Plotësoni sa dini tani — pjesën tjetër e sqarojmë në terren. Vlerësimi fillestar
+        dhe konsultimi teknik janë pa detyrim.
+      </p>
+
+      <div class="quote__direct">
+        <a class="quote__directrow" href="tel:CALL_PHONE_DIGITS">
+          <span aria-hidden="true">&#9742;</span>
+          <span id="asidePhone">—</span>
+        </a>
+        <a class="quote__directrow" href="mailto:CONTACT_EMAIL" id="asideEmailLink">
+          <span aria-hidden="true">&#9993;</span>
+          <span id="asideEmail">—</span>
+        </a>
+        <p class="quote__directrow" style="cursor:default">
+          <span aria-hidden="true">&#9873;</span>
+          <span id="asideArea">—</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="quote__form">
+      <!-- No backend: the form composes a message and hands it to
+           WhatsApp, email or the clipboard. Nothing is stored. -->
+      <form id="quoteForm" novalidate>
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="qName">Emri dhe mbiemri <span>*</span></label>
+            <input class="field-input" id="qName" name="name" type="text"
+                   placeholder="p.sh. EMRI MBIEMRI" autocomplete="name">
+            <p class="field-error" id="qNameErr">Ju lutemi shkruani emrin tuaj.</p>
+          </div>
+          <div>
+            <label class="field-label" for="qPhone">Numri i telefonit <span>*</span></label>
+            <input class="field-input" id="qPhone" name="phone" type="tel"
+                   placeholder="p.sh. 049 123 456" autocomplete="tel">
+            <p class="field-error" id="qPhoneErr">Ju lutemi shkruani një numër telefoni ku mund t'ju kontaktojmë.</p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="qType">Lloji i objektit <span>*</span></label>
+            <select class="field-select" id="qType" name="type">
+              <option value="">Zgjidhni objektin…</option>
+            </select>
+            <p class="field-error" id="qTypeErr">Zgjidhni llojin e objektit.</p>
+          </div>
+          <div>
+            <label class="field-label" for="qCity">Qyteti ose lokacioni</label>
+            <input class="field-input" id="qCity" name="city" type="text"
+                   placeholder="p.sh. Prishtinë">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" id="qServicesLabel">Çfarë ju nevojitet? <span>*</span></label>
+          <div class="chips" id="qServices" role="group" aria-labelledby="qServicesLabel"></div>
+          <p class="field-error" id="qServicesErr">Zgjidhni së paku një shërbim.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="qMessage">Detaje shtesë</label>
+          <textarea class="field-textarea" id="qMessage" name="message"
+                    placeholder="Sipërfaqja e objektit, numri i kateve, a ka sistem ekzistues, afati i planifikuar…"></textarea>
+        </div>
+
+        <div class="quote__submitrow">
+          <button class="btn btn--primary btn--wide btn--lg" type="submit">
+            <span class="btn__sheen" aria-hidden="true"></span>
+            Kërko ofertë
+          </button>
+          <p class="quote__note">
+            Kërkesa përgatitet në pajisjen tuaj dhe dërgohet nga aplikacioni që zgjidhni.
+            Nuk ruajmë asnjë të dhënë në këtë faqe.
+          </p>
+        </div>
+      </form>
+
+      <div class="quote__sent" id="quoteSent" hidden>
+        <p class="quote__sent-head">Kërkesa është gati</p>
+        <p class="quote__sent-text" id="quoteSentText">Zgjidhni si dëshironi ta dërgoni.</p>
+        <div class="quote__sent-actions">
+          <a class="btn btn--primary" id="sendWhatsapp" href="#" target="_blank" rel="noopener">
+            <span class="btn__sheen" aria-hidden="true"></span>
+            Dërgo me WhatsApp
+          </a>
+          <a class="btn btn--ghost" id="sendEmail" href="#">
+            <span class="btn__sheen" aria-hidden="true"></span>
+            Dërgo me email
+          </a>
+          <button class="btn btn--ghost" id="copyRequest" type="button">
+            <span class="btn__sheen" aria-hidden="true"></span>
+            Kopjo tekstin
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <span class="wordmark wordmark--small">
+        <span class="wordmark__zone">ZONE</span>
+        <span class="wordmark__led" aria-hidden="true"></span>
+        <span class="wordmark__rest">FIRE &amp; SAFETY</span>
+      </span>
+      <p class="footer__note">
+        Sisteme kundër zjarrit, detektim tymi, alarm, ndriçim emergjent dhe pajisje sigurie —
+        projektim, instalim, testim dhe mirëmbajtje.
+      </p>
+      <a class="footer__phone" href="tel:CALL_PHONE_DIGITS">
+        <span aria-hidden="true">&#9742;</span>
+        <span id="footerPhone">—</span>
+      </a>
+    </div>
+
+    <div>
+      <p class="footer__coltitle">Sistemet</p>
+      <ul class="footer__links">
+        <li><a href="#detektim">Detektim zjarri</a></li>
+        <li><a href="#detektim">Detektim tymi</a></li>
+        <li><a href="#detektim">Alarm për zjarr</a></li>
+        <li><a href="#ndricim">Ndriçim emergjent</a></li>
+        <li><a href="#ndricim">Sinjalistikë emergjente</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer__coltitle">Shërbime</p>
+      <ul class="footer__links">
+        <li><a href="#sherbimet">Pajisje kundër zjarrit</a></li>
+        <li><a href="#sherbimet">Sisteme evakuimi</a></li>
+        <li><a href="#sherbimet">Inspektim dhe testim</a></li>
+        <li><a href="#sherbimet">Mirëmbajtje dhe servis</a></li>
+        <li><a href="#oferta">Kërko ofertë</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span id="footerCopy">© Zone Group Fire &amp; Safety</span>
+  </div>
+</footer>
+
+<!-- Paneli i detajeve për secilin shërbim -->
+<div class="detail" id="detail" hidden>
+  <div class="detail__backdrop" data-close></div>
+  <div class="detail__panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="detail__close" type="button" data-close aria-label="Mbyll">&times;</button>
+    <div class="detail__scroll" id="detailBody"></div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+<script src="safety.js"></script>
+</body>
+</html>

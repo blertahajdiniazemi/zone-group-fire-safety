@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<defs>
+  <linearGradient id="bg9" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#251212"/>
+    <stop offset="100%" stop-color="#160D0D"/>
+  </linearGradient>
+  <radialGradient id="glow9" cx="46%" cy="48%" r="60%">
+    <stop offset="0%" stop-color="#E55353" stop-opacity="0.30"/>
+    <stop offset="52%" stop-color="#FF8A4C" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="#160D0D" stop-opacity="0"/>
+  </radialGradient>
+  <!-- userSpaceOnUse, not objectBoundingBox: a perfectly horizontal or
+       vertical stroke has a zero-height bounding box, and an object-box
+       gradient on a degenerate box makes the element disappear. This
+       also gives the whole drawing one consistent light direction. -->
+  <linearGradient id="line9" gradientUnits="userSpaceOnUse"
+                  x1="120" y1="110" x2="690" y2="470">
+    <stop offset="0%" stop-color="#E55353"/>
+    <stop offset="100%" stop-color="#FF8A4C"/>
+  </linearGradient>
+  <linearGradient id="fade9" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="refmask9">
+    <rect x="0" y="470" width="800" height="130" fill="url(#fade9)"/>
+  </mask>
+  <filter id="soft9" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+</defs>
+
+<rect width="800" height="600" fill="url(#bg9)"/>
+<rect width="800" height="600" fill="url(#glow9)"/>
+
+<!-- soft bloom copy of the linework -->
+<g stroke="url(#line9)" fill="none" stroke-width="7" stroke-linejoin="round"
+   stroke-linecap="round" filter="url(#soft9)" opacity="0.42">
+<rect x="176" y="164" width="234" height="260" rx="13"/>
+<path d="M410 164 L520 204 V424 L410 424" stroke-width="1.8"/>
+<path d="M410 204 H520" stroke-width="1.3" stroke-dasharray="5 8"/>
+<rect x="206" y="192" width="128" height="74" rx="7"/>
+<path d="M222 216 H318 M222 236 H286" stroke-width="1.3"/>
+<circle cx="368" cy="204" r="5"/>
+<circle cx="368" cy="228" r="5"/>
+<circle cx="368" cy="252" r="5"/>
+<rect x="206" y="292" width="180" height="106" rx="7"/>
+<path d="M206 328 H386 M206 364 H386 M266 292 V398 M326 292 V398" stroke-width="1.3"/>
+<rect x="540" y="272" width="124" height="158" rx="13"/>
+<rect x="560" y="292" width="84" height="48" rx="6" stroke-width="1.4"/>
+<circle cx="602" cy="386" r="24"/>
+<path d="M602 386 L616 371" stroke-width="1.6"/>
+<path d="M572 272 C560 232 596 226 604 190" stroke-width="1.8"/>
+<path d="M632 272 C646 236 612 224 606 190" stroke-width="1.8"/>
+<circle cx="605" cy="182" r="8" stroke-width="1.6"/>
+</g>
+
+<!-- crisp linework -->
+<g stroke="url(#line9)" fill="none" stroke-width="2.6" stroke-linejoin="round"
+   stroke-linecap="round">
+<rect x="176" y="164" width="234" height="260" rx="13"/>
+<path d="M410 164 L520 204 V424 L410 424" stroke-width="1.8"/>
+<path d="M410 204 H520" stroke-width="1.3" stroke-dasharray="5 8"/>
+<rect x="206" y="192" width="128" height="74" rx="7"/>
+<path d="M222 216 H318 M222 236 H286" stroke-width="1.3"/>
+<circle cx="368" cy="204" r="5"/>
+<circle cx="368" cy="228" r="5"/>
+<circle cx="368" cy="252" r="5"/>
+<rect x="206" y="292" width="180" height="106" rx="7"/>
+<path d="M206 328 H386 M206 364 H386 M266 292 V398 M326 292 V398" stroke-width="1.3"/>
+<rect x="540" y="272" width="124" height="158" rx="13"/>
+<rect x="560" y="292" width="84" height="48" rx="6" stroke-width="1.4"/>
+<circle cx="602" cy="386" r="24"/>
+<path d="M602 386 L616 371" stroke-width="1.6"/>
+<path d="M572 272 C560 232 596 226 604 190" stroke-width="1.8"/>
+<path d="M632 272 C646 236 612 224 606 190" stroke-width="1.8"/>
+<circle cx="605" cy="182" r="8" stroke-width="1.6"/>
+</g>
+
+<!-- floor line -->
+<path d="M0 470 H800" stroke="#FF8A4C" stroke-width="1.6" fill="none" opacity="0.42"/>
+
+<!-- faded reflection -->
+<g mask="url(#refmask9)">
+  <g transform="translate(0 940) scale(1 -1)">
+    <g stroke="url(#line9)" fill="none" stroke-width="2.2" stroke-linejoin="round"
+       stroke-linecap="round" opacity="0.8">
+<rect x="176" y="164" width="234" height="260" rx="13"/>
+<path d="M410 164 L520 204 V424 L410 424" stroke-width="1.8"/>
+<path d="M410 204 H520" stroke-width="1.3" stroke-dasharray="5 8"/>
+<rect x="206" y="192" width="128" height="74" rx="7"/>
+<path d="M222 216 H318 M222 236 H286" stroke-width="1.3"/>
+<circle cx="368" cy="204" r="5"/>
+<circle cx="368" cy="228" r="5"/>
+<circle cx="368" cy="252" r="5"/>
+<rect x="206" y="292" width="180" height="106" rx="7"/>
+<path d="M206 328 H386 M206 364 H386 M266 292 V398 M326 292 V398" stroke-width="1.3"/>
+<rect x="540" y="272" width="124" height="158" rx="13"/>
+<rect x="560" y="292" width="84" height="48" rx="6" stroke-width="1.4"/>
+<circle cx="602" cy="386" r="24"/>
+<path d="M602 386 L616 371" stroke-width="1.6"/>
+<path d="M572 272 C560 232 596 226 604 190" stroke-width="1.8"/>
+<path d="M632 272 C646 236 612 224 606 190" stroke-width="1.8"/>
+<circle cx="605" cy="182" r="8" stroke-width="1.6"/>
+    </g>
+  </g>
+</g>
+</svg>
