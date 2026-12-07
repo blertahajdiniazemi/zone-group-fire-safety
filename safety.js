@@ -19,6 +19,9 @@
    ===================================================================== */
 (function () {
   "use strict";
+  /* ZONE GROUP i18n: Albanian text -> visitor's language (zg/zg-i18n.js) */
+  var zgT = (window.ZGI18N && window.ZGI18N.t) || function (s) { return s; };
+
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
@@ -101,7 +104,7 @@
         li.setAttribute("role", "link");
         li.setAttribute("tabindex", "0");
 
-        var label = section.getAttribute("data-zone");
+        var label = zgT(section.getAttribute("data-zone"));
         li.innerHTML = '<span class="zonepanel__led" aria-hidden="true"></span>' +
                        "<span>" + pad(index + 1) + " " + label + "</span>";
 

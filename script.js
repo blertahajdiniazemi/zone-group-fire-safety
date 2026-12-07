@@ -9,6 +9,9 @@
    ===================================================================== */
 (function () {
   "use strict";
+  /* ZONE GROUP i18n: Albanian text -> visitor's language (zg/zg-i18n.js) */
+  var zgT = (window.ZGI18N && window.ZGI18N.t) || function (s) { return s; };
+
 
   var CFG = window.ZONE_FS || {};
   var DISPLAY_PHONE = CFG.DISPLAY_PHONE || "";
@@ -110,7 +113,7 @@
     setText("asideArea", CFG.AREA || "—");
 
     setText("hero-city", CFG.AREA || "—");
-    setText("hero-count", services.length + " sisteme");
+    setText("hero-count", services.length + zgT(" sisteme"));
     setText("hero-support", CFG.SUPPORT_NOTE || "—");
 
     setText("footerCopy", "© " + (CFG.LAST_UPDATED || "") + " Zone Group Fire & Safety");
@@ -433,17 +436,17 @@
 
     function compose() {
       var lines = [
-        "KËRKESË PËR OFERTË — Zone Group Fire & Safety",
+        zgT("KËRKESË PËR OFERTË — Zone Group Fire & Safety"),
         "",
-        "Emri: " + nameF.value.trim(),
-        "Telefoni: " + phoneF.value.trim(),
-        "Objekti: " + typeSelect.value
+        zgT("Emri: ") + nameF.value.trim(),
+        zgT("Telefoni: ") + phoneF.value.trim(),
+        zgT("Objekti: ") + typeSelect.value
       ];
-      if (cityF.value.trim()) lines.push("Lokacioni: " + cityF.value.trim());
-      lines.push("Shërbimet: " + chosen.join(", "));
+      if (cityF.value.trim()) lines.push(zgT("Lokacioni: ") + cityF.value.trim());
+      lines.push(zgT("Shërbimet: ") + chosen.join(", "));
       if (msgF.value.trim()) {
         lines.push("");
-        lines.push("Detaje: " + msgF.value.trim());
+        lines.push(zgT("Detaje: ") + msgF.value.trim());
       }
       return lines.join("\n");
     }
@@ -490,7 +493,7 @@
 
       document.getElementById("sendEmail").href =
         "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent("Kërkesë për ofertë — " + nameF.value.trim()) +
+        "?subject=" + encodeURIComponent(zgT("Kërkesë për ofertë — ") + nameF.value.trim()) +
         "&body=" + encodeURIComponent(text);
 
       var copyBtn = document.getElementById("copyRequest");
@@ -519,8 +522,8 @@
       };
 
       document.getElementById("quoteSentText").textContent =
-        "Kërkesa juaj është përgatitur, " + nameF.value.trim().split(" ")[0] +
-        ". Zgjidhni si dëshironi ta dërgoni — ne kthehemi me përgjigje sa më shpejt.";
+        zgT("Kërkesa juaj është përgatitur, ") + nameF.value.trim().split(" ")[0] +
+        zgT(". Zgjidhni si dëshironi ta dërgoni — ne kthehemi me përgjigje sa më shpejt.");
 
       sent.hidden = false;
       sent.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -530,6 +533,13 @@
     window.ZoneQuote = {
       select: function (title) {
         var chips = chipsWrap.querySelectorAll(".chip");
+        // An identical label wins first (works the same in SQ and EN).
+        for (var x = 0; x < chips.length; x++) {
+          if (chips[x].textContent.toLowerCase() === title.toLowerCase()) {
+            if (!chips[x].classList.contains("is-on")) chips[x].click();
+            return;
+          }
+        }
         for (var k = 0; k < chips.length; k++) {
           var label = chips[k].textContent;
           // Match on the first word so "Detektim tymi" finds its chip and
